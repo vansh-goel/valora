@@ -1,0 +1,97 @@
+{
+  "language": "Spanish",
+  "code": "es",
+  "words": [
+    {
+      "word": "hola",
+      "translation": "hello",
+      "phonetic": "OH-lah",
+      "examples": ["Hola, ¿cómo estás?", "Hello, how are you?"]
+    },
+    {
+      "word": "adiós",
+      "translation": "goodbye",
+      "phonetic": "ah-DYOHS",
+      "examples": ["¡Adiós, hasta mañana!", "Goodbye, see you tomorrow!"]
+    },
+    {
+      "word": "gracias",
+      "translation": "thank you",
+      "phonetic": "GRAH-syahs",
+      "examples": ["Muchas gracias por tu ayuda", "Thank you very much for your help"]
+    },
+    {
+      "word": "por favor",
+      "translation": "please",
+      "phonetic": "por fah-VOR",
+      "examples": ["Por favor, pásame el libro", "Please, pass me the book"]
+    },
+    {
+      "word": "sí",
+      "translation": "yes",
+      "phonetic": "SEE",
+      "examples": ["Sí, estoy de acuerdo", "Yes, I agree"]
+    },
+    {
+      "word": "no",
+      "translation": "no",
+      "phonetic": "NOH",
+      "examples": ["No, no puedo ir", "No, I can't go"]
+    },
+    {
+      "word": "agua",
+      "translation": "water",
+      "phonetic": "AH-gwah",
+      "examples": ["Necesito un vaso de agua", "I need a glass of water"]
+    },
+    {
+      "word": "comida",
+      "translation": "food",
+      "phonetic": "koh-MEE-dah",
+      "examples": ["La comida está deliciosa", "The food is delicious"]
+    },
+    {
+      "word": "casa",
+      "translation": "house",
+      "phonetic": "KAH-sah",
+      "examples": ["Mi casa es muy grande", "My house is very big"]
+    },
+    {
+      "word": "amigo",
+      "translation": "friend",
+      "phonetic": "ah-MEE-goh",
+      "examples": ["Él es mi mejor amigo", "He is my best friend"]
+    },
+    {
+      "word": "libro",
+      "translation": "book",
+      "phonetic": "LEE-broh",
+      "examples": ["Estoy leyendo un libro interesante", "I'm reading an interesting book"]
+    },
+    {
+      "word": "tiempo",
+      "translation": "time",
+      "phonetic": "TYEHM-poh",
+      "examples": ["No tengo tiempo", "I don't have time"]
+    },
+    {
+      "word": "día",
+      "translation": "day",
+      "phonetic": "DEE-ah",
+      "examples": ["Hoy es un buen día", "Today is a good day"]
+    },
+    {
+      "word": "noche",
+      "translation": "night",
+      "phonetic": "NOH-cheh",
+      "examples": ["Buenas noches", "Good night"]
+    },
+    {
+      "word": "amor",
+      "translation": "love",
+      "phonetic": "ah-MOR",
+      "examples": ["Te amo con todo mi amor", "I love you with all my love"]
+    }
+  ]
+}
+

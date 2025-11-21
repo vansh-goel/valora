@@ -1,0 +1,97 @@
+{
+  "language": "French",
+  "code": "fr",
+  "words": [
+    {
+      "word": "bonjour",
+      "translation": "hello",
+      "phonetic": "bon-ZHOOR",
+      "examples": ["Bonjour, comment allez-vous?", "Hello, how are you?"]
+    },
+    {
+      "word": "au revoir",
+      "translation": "goodbye",
+      "phonetic": "oh ruh-VWAHR",
+      "examples": ["Au revoir, à bientôt!", "Goodbye, see you soon!"]
+    },
+    {
+      "word": "merci",
+      "translation": "thank you",
+      "phonetic": "mer-SEE",
+      "examples": ["Merci beaucoup pour votre aide", "Thank you very much for your help"]
+    },
+    {
+      "word": "s'il vous plaît",
+      "translation": "please",
+      "phonetic": "seel voo PLAY",
+      "examples": ["S'il vous plaît, passez-moi le livre", "Please, pass me the book"]
+    },
+    {
+      "word": "oui",
+      "translation": "yes",
+      "phonetic": "WEE",
+      "examples": ["Oui, je suis d'accord", "Yes, I agree"]
+    },
+    {
+      "word": "non",
+      "translation": "no",
+      "phonetic": "NOHN",
+      "examples": ["Non, je ne peux pas y aller", "No, I can't go"]
+    },
+    {
+      "word": "eau",
+      "translation": "water",
+      "phonetic": "OH",
+      "examples": ["J'ai besoin d'un verre d'eau", "I need a glass of water"]
+    },
+    {
+      "word": "nourriture",
+      "translation": "food",
+      "phonetic": "noo-ree-TOOR",
+      "examples": ["La nourriture est délicieuse", "The food is delicious"]
+    },
+    {
+      "word": "maison",
+      "translation": "house",
+      "phonetic": "may-ZOHN",
+      "examples": ["Ma maison est très grande", "My house is very big"]
+    },
+    {
+      "word": "ami",
+      "translation": "friend",
+      "phonetic": "ah-MEE",
+      "examples": ["Il est mon meilleur ami", "He is my best friend"]
+    },
+    {
+      "word": "livre",
+      "translation": "book",
+      "phonetic": "LEE-vruh",
+      "examples": ["Je lis un livre intéressant", "I'm reading an interesting book"]
+    },
+    {
+      "word": "temps",
+      "translation": "time",
+      "phonetic": "TAHN",
+      "examples": ["Je n'ai pas le temps", "I don't have time"]
+    },
+    {
+      "word": "jour",
+      "translation": "day",
+      "phonetic": "ZHOR",
+      "examples": ["Aujourd'hui est un bon jour", "Today is a good day"]
+    },
+    {
+      "word": "nuit",
+      "translation": "night",
+      "phonetic": "NWEE",
+      "examples": ["Bonne nuit", "Good night"]
+    },
+    {
+      "word": "amour",
+      "translation": "love",
+      "phonetic": "ah-MOOR",
+      "examples": ["Je t'aime de tout mon amour", "I love you with all my love"]
+    }
+  ]
+}
+

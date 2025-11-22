@@ -1,161 +1,108 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import { Nav } from "@/components/layout/Nav";
 import { Card } from "@/components/ui/Card";
 import { Loading } from "@/components/ui/Loading";
 import { motion } from "framer-motion";
-import { useReadContract } from "wagmi";
-import { ValoraStreakABI } from "@/lib/hooks/abi";
+import { useLeaderboard } from "@/lib/hooks/useLeaderboard";
 import { useStore } from "@/lib/store/useStore";
-import { getFarcasterUsers } from "@/lib/utils/farcasterUsers";
-import { initializeFarcaster } from "@/lib/utils/farcaster";
-
-// Contract address is controlled via environment variable
-const CONTRACT_ADDRESS = process.env.NEXT_PUBLIC_CONTRACT_ADDRESS as `0x${string}` | undefined;
-
-interface LeaderboardEntry {
-  rank: number;
-  fid?: number;
-  username: string;
-  avatar?: string;
-  points: number;
-  streak: number;
-  language: string;
-}
+import { formatUnits } from "viem";
 
 export default function LeaderboardPage() {
-  const { points, currentStreak, dailyCompletions } = useStore();
-  const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const { leaderboard, isLoading } = useLeaderboard();
+  const { currentStreak } = useStore();
 
-  // Fetch successful streakers from contract
-  const { data: successfulStreakers } = useReadContract({
-    address: CONTRACT_ADDRESS,
-    abi: ValoraStreakABI,
-    functionName: "getSuccessfulStreakers",
-    query: {
-      enabled: !!CONTRACT_ADDRESS,
-    },
-  });
+  const formatAddress = (addr: string) => {
+    return `${addr.slice(0, 6)}...${addr.slice(-4)}`;
+  };
 
-  useEffect(() => {
-    const buildLeaderboard = async () => {
-      setIsLoading(true);
-      
-      // Get current user's Farcaster data
-      const farcasterData = await initializeFarcaster();
-      const currentFid = farcasterData?.fid;
-      
-      let currentUserData = null;
-      if (currentFid) {
-        const users = await getFarcasterUsers([currentFid]);
-        currentUserData = users.get(currentFid);
-      }
-      
-      // Build leaderboard with current user
-      const entries: LeaderboardEntry[] = [];
-      if (currentUserData || points > 0) {
-        entries.push({
-          rank: 1,
-          fid: currentUserData?.fid,
-          username: currentUserData?.username || "You",
-          avatar: currentUserData?.avatarUrl,
-          points: points,
-          streak: currentStreak?.daysCompleted || 0,
-          language: currentStreak?.language || "N/A",
-        });
-      }
-      
-      // TODO: Fetch other users from contract events and Farcaster API
-      // For now, add mock entries
-      const mockEntries: LeaderboardEntry[] = [
-        { rank: 2, username: "learner2", points: 4800, streak: 28, language: "French" },
-        { rank: 3, username: "learner3", points: 4500, streak: 25, language: "Spanish" },
-        { rank: 4, username: "learner4", points: 4000, streak: 20, language: "French" },
-        { rank: 5, username: "learner5", points: 3800, streak: 18, language: "Spanish" },
-      ];
-      
-      // Sort by points
-      const allEntries = [...entries, ...mockEntries].sort((a, b) => b.points - a.points);
-      allEntries.forEach((entry, index) => {
-        entry.rank = index + 1;
-      });
-      
-      setLeaderboard(allEntries);
-      setIsLoading(false);
-    };
+  const getLanguageFromStreak = (address: string) => {
+    // Try to get language from current streak if it matches
+    if (currentStreak) {
+      return currentStreak.language;
+    }
+    return "Learning";
+  };
 
-    buildLeaderboard();
-  }, [points, currentStreak, successfulStreakers]);
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen flex flex-col">
       <Nav />
-      <main className="max-w-4xl mx-auto px-4 py-8 sm:py-12">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-8"
-        >
-          <h1 className="text-3xl sm:text-4xl font-bold mb-4">
-            Leaderboard
-          </h1>
-          <p className="text-lg text-foreground/70">
-            Top language learners by streak
-          </p>
-        </motion.div>
+      <main className="container flex-1 w-full py-8 lg:py-12 mx-auto">
+        <div className="w-full max-w-5xl mx-auto px-4">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-center mb-10 lg:mb-12"
+          >
+            <h1 className="text-4xl lg:text-5xl font-bold mb-4 text-foreground">
+              Leaderboard
+            </h1>
+            <p className="text-lg lg:text-xl text-foreground-muted">
+              Top learners by streak completion
+            </p>
+          </motion.div>
 
-        <Card className="p-4 sm:p-6">
-          {isLoading ? (
-            <Loading />
-          ) : (
-            <div className="space-y-3">
-              {leaderboard.map((entry, index) => (
-              <motion.div
-                key={entry.rank}
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: index * 0.1 }}
-                className={`p-3 sm:p-4 rounded border-2 border-foreground flex items-center justify-between ${
-                  entry.rank === 1
-                    ? "bg-accent-yellow"
-                    : entry.rank === 2
-                    ? "bg-accent-blue/30"
-                    : entry.rank === 3
-                    ? "bg-accent-rose/30"
-                    : "bg-paper"
-                }`}
-              >
-                <div className="flex items-center gap-2 sm:gap-4 flex-1 min-w-0">
-                  <div className="text-xl sm:text-2xl font-bold w-6 sm:w-8 text-center flex-shrink-0">
-                    {entry.rank === 1 ? "🥇" : entry.rank === 2 ? "🥈" : entry.rank === 3 ? "🥉" : entry.rank}
-                  </div>
-                  <div className="min-w-0 flex-1 flex items-center gap-2">
-                    {entry.avatar && (
-                      <img
-                        src={entry.avatar}
-                        alt={entry.username}
-                        className="w-8 h-8 rounded-full border-2 border-foreground flex-shrink-0"
-                      />
-                    )}
-                    <div className="min-w-0">
-                      <div className="font-bold text-sm sm:text-base truncate">{entry.username}</div>
-                      <div className="text-xs sm:text-sm text-foreground/70">
-                        {entry.language} • {entry.streak} day streak
+          <Card className="p-6 lg:p-10">
+            {isLoading ? (
+              <div className="text-center py-20">
+                <Loading />
+                <p className="text-lg text-foreground-muted mt-4">Loading leaderboard...</p>
+              </div>
+            ) : leaderboard.length === 0 ? (
+              <div className="text-center py-20">
+                <p className="text-xl lg:text-2xl text-foreground-muted">
+                  No active streaks yet. Be the first to start learning!
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {leaderboard.map((entry, index) => {
+                  const rank = index + 1;
+                  const pledgeHBAR = parseFloat(formatUnits(entry.pledge, 8));
+                  
+                  return (
+                    <motion.div
+                      key={entry.address}
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: index * 0.05 }}
+                      className={`p-6 rounded-xl border-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 transition-all ${
+                        rank === 1
+                          ? "bg-gradient-to-r from-[var(--accent-warning)]/20 to-[var(--accent-pink)]/20 border-[var(--accent-warning)]/40"
+                          : rank === 2
+                          ? "bg-gradient-to-r from-[var(--accent-info)]/15 to-[var(--accent-blue)]/15 border-[var(--accent-info)]/30"
+                          : rank === 3
+                          ? "bg-gradient-to-r from-[var(--accent-success)]/15 to-[var(--accent-secondary)]/15 border-[var(--accent-success)]/30"
+                          : "bg-[var(--card-bg)] border-[var(--card-border)] hover:bg-[var(--accent-primary)]/5"
+                      }`}
+                    >
+                      <div className="flex items-center gap-4 flex-1 min-w-0">
+                        <div className="text-3xl lg:text-4xl font-bold w-12 lg:w-16 text-center flex-shrink-0">
+                          {rank === 1 ? "🥇" : rank === 2 ? "🥈" : rank === 3 ? "🥉" : `#${rank}`}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="text-lg lg:text-xl font-bold text-foreground mb-1 truncate">
+                            {formatAddress(entry.address)}
+                          </div>
+                          <div className="text-sm lg:text-base text-foreground-muted">
+                            {getLanguageFromStreak(entry.address)} • {entry.daysCompleted}/{entry.totalDays} days • {pledgeHBAR.toFixed(2)} HBAR
+                          </div>
+                        </div>
                       </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="text-right flex-shrink-0 ml-2">
-                  <div className="font-bold text-sm sm:text-base">{entry.points} pts</div>
-                </div>
-              </motion.div>
-              ))}
-            </div>
-          )}
-        </Card>
+                      <div className="text-right flex-shrink-0">
+                        <div className="text-2xl lg:text-3xl font-bold text-foreground">
+                          {entry.daysCompleted}
+                        </div>
+                        <div className="text-sm lg:text-base text-foreground-muted">days</div>
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            )}
+          </Card>
+        </div>
       </main>
     </div>
   );
 }
-

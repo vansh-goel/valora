@@ -7,8 +7,7 @@ import { LearnMode } from "@/components/games/LearnMode";
 import { MatchMode } from "@/components/games/MatchMode";
 import { QuizMode } from "@/components/games/QuizMode";
 import { ResultsScreen } from "@/components/games/ResultsScreen";
-import { useMarkDayComplete } from "@/lib/hooks/useFarcasterWallet";
-import { triggerHaptic } from "@/lib/utils/farcaster";
+import { useMarkDayComplete } from "@/lib/hooks/useContract";
 import { fetchTodaysWords, getTodaysWords, saveToFlashcards, type Word } from "@/lib/utils/words";
 import { useRouter } from "next/navigation";
 import { Loading } from "@/components/ui/Loading";
@@ -65,13 +64,11 @@ export default function LessonPage() {
   const handleLearnComplete = () => {
     setStage("match");
     setCurrentStage("match");
-    triggerHaptic("medium");
   };
 
   const handleMatchComplete = (score: number) => {
     setStage("quiz");
     setCurrentStage("quiz");
-    triggerHaptic("success");
   };
 
   const handleQuizComplete = async (score: number) => {
@@ -99,10 +96,8 @@ export default function LessonPage() {
     if (percentage >= 80 && currentStreak) {
       try {
         await markDayCompleteOnChain();
-        await triggerHaptic("success");
       } catch (error) {
         console.error("Failed to mark day complete on-chain:", error);
-        await triggerHaptic("error");
       }
     }
     
@@ -130,7 +125,7 @@ export default function LessonPage() {
 
   if (!currentLanguage || isLoadingWords) {
     return (
-      <div className="min-h-screen bg-background">
+      <div className="min-h-screen flex flex-col">
         <Nav />
         <div className="flex items-center justify-center min-h-[60vh]">
           <Loading />
@@ -141,15 +136,17 @@ export default function LessonPage() {
 
   if (stage === "results") {
     return (
-      <div className="min-h-screen bg-background">
+      <div className="min-h-screen flex flex-col">
         <Nav />
-        <div className="container mx-auto px-4 py-8">
-          <ResultsScreen
-            score={quizScore}
-            totalWords={words.length}
-            xpEarned={quizScore * 10}
-            onContinue={handleContinue}
-          />
+        <div className="container flex-1 w-full py-8 lg:py-12 mx-auto px-4">
+          <div className="w-full max-w-5xl mx-auto">
+            <ResultsScreen
+              score={quizScore}
+              totalWords={words.length}
+              xpEarned={quizScore * 10}
+              onContinue={handleContinue}
+            />
+          </div>
         </div>
       </div>
     );
@@ -157,20 +154,22 @@ export default function LessonPage() {
 
   if (stage === "learn") {
     return (
-      <div className="min-h-screen bg-background">
+      <div className="min-h-screen flex flex-col">
         <Nav />
-        <div className="container mx-auto px-4 py-8">
-          <div className="mb-4 text-center">
-            <div className="text-sm text-foreground/70 mb-2">Stage 1 of 3</div>
-            <div className="w-full bg-foreground/10 h-2 rounded-full">
-              <div className="bg-accent-yellow h-full rounded-full" style={{ width: "33%" }} />
+        <div className="container flex-1 w-full py-8 lg:py-12 mx-auto px-4">
+          <div className="w-full max-w-5xl mx-auto">
+            <div className="mb-8 text-center">
+              <div className="text-xl text-foreground-muted mb-4">Stage 1 of 3 - Learn</div>
+              <div className="w-full max-w-2xl mx-auto bg-[var(--card-border)] h-4 rounded-full overflow-hidden">
+                <div className="bg-gradient-to-r from-[var(--accent-warning)] to-[var(--accent-pink)] h-full rounded-full" style={{ width: "33%" }} />
+              </div>
             </div>
+            <LearnMode
+              words={words}
+              language={currentLanguage}
+              onComplete={handleLearnComplete}
+            />
           </div>
-          <LearnMode
-            words={words}
-            language={currentLanguage}
-            onComplete={handleLearnComplete}
-          />
         </div>
       </div>
     );
@@ -178,16 +177,18 @@ export default function LessonPage() {
 
   if (stage === "match") {
     return (
-      <div className="min-h-screen bg-background">
+      <div className="min-h-screen flex flex-col">
         <Nav />
-        <div className="container mx-auto px-4 py-8">
-          <div className="mb-4 text-center">
-            <div className="text-sm text-foreground/70 mb-2">Stage 2 of 3</div>
-            <div className="w-full bg-foreground/10 h-2 rounded-full">
-              <div className="bg-accent-blue h-full rounded-full" style={{ width: "66%" }} />
+        <div className="container flex-1 w-full py-8 lg:py-12 mx-auto px-4">
+          <div className="w-full max-w-5xl mx-auto">
+            <div className="mb-8 text-center">
+              <div className="text-xl text-foreground-muted mb-4">Stage 2 of 3 - Match</div>
+              <div className="w-full max-w-2xl mx-auto bg-[var(--card-border)] h-4 rounded-full overflow-hidden">
+                <div className="bg-gradient-to-r from-[var(--accent-info)] to-[var(--accent-blue)] h-full rounded-full" style={{ width: "66%" }} />
+              </div>
             </div>
+            <MatchMode words={words} onComplete={handleMatchComplete} />
           </div>
-          <MatchMode words={words} onComplete={handleMatchComplete} />
         </div>
       </div>
     );
@@ -195,16 +196,18 @@ export default function LessonPage() {
 
   if (stage === "quiz") {
     return (
-      <div className="min-h-screen bg-background">
+      <div className="min-h-screen flex flex-col">
         <Nav />
-        <div className="container mx-auto px-4 py-8">
-          <div className="mb-4 text-center">
-            <div className="text-sm text-foreground/70 mb-2">Stage 3 of 3 - Final Test</div>
-            <div className="w-full bg-foreground/10 h-2 rounded-full">
-              <div className="bg-accent-rose h-full rounded-full" style={{ width: "100%" }} />
+        <div className="container flex-1 w-full py-8 lg:py-12 mx-auto px-4">
+          <div className="w-full max-w-5xl mx-auto">
+            <div className="mb-8 text-center">
+              <div className="text-xl text-foreground-muted mb-4">Stage 3 of 3 - Final Test</div>
+              <div className="w-full max-w-2xl mx-auto bg-[var(--card-border)] h-4 rounded-full overflow-hidden">
+                <div className="bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-error)] h-full rounded-full" style={{ width: "100%" }} />
+              </div>
             </div>
+            <QuizMode words={words} onComplete={handleQuizComplete} />
           </div>
-          <QuizMode words={words} onComplete={handleQuizComplete} />
         </div>
       </div>
     );

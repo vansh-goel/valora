@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
-import { triggerHaptic } from "@/lib/utils/farcaster";
 import {
   DndContext,
   closestCenter,
@@ -61,13 +60,15 @@ function SortableItem({ id, value, isLeft }: SortableItemProps) {
       style={style}
       {...attributes}
       {...listeners}
-      className={`brutal-card p-4 cursor-grab active:cursor-grabbing ${
-        isLeft ? "bg-accent-yellow" : "bg-accent-blue"
+      className={`card p-6 cursor-grab active:cursor-grabbing ${
+        isLeft 
+          ? "bg-gradient-to-br from-[var(--accent-warning)]/20 to-[var(--accent-pink)]/20 border-[var(--accent-warning)]/40" 
+          : "bg-gradient-to-br from-[var(--accent-info)]/20 to-[var(--accent-blue)]/20 border-[var(--accent-info)]/40"
       }`}
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
     >
-      <div className="font-bold text-center">{value}</div>
+      <div className="text-xl font-bold text-center text-foreground">{value}</div>
     </motion.div>
   );
 }
@@ -107,9 +108,6 @@ export function MatchMode({ words, onComplete }: MatchModeProps) {
     // Check if it's a match
     const word = words.find((w) => w.word === activeId);
     if (word && word.translation === overId) {
-      // Trigger success haptic
-      await triggerHaptic('success');
-      
       setMatches((prev) => ({ ...prev, [activeId]: overId }));
       setScore((prev) => prev + 1);
       
@@ -119,25 +117,20 @@ export function MatchMode({ words, onComplete }: MatchModeProps) {
 
       // Check if all matched
       if (score + 1 === words.length) {
-        // Trigger heavy haptic for completion
-        await triggerHaptic('heavy');
         setTimeout(() => {
           onComplete(score + 1);
         }, 500);
       }
-    } else {
-      // Trigger error haptic for wrong match
-      await triggerHaptic('error');
     }
   };
 
   return (
-    <div className="w-full max-w-4xl mx-auto px-4">
-      <Card className="p-6 sm:p-8 bg-paper">
-        <div className="text-center mb-6">
-          <h2 className="text-2xl font-bold mb-2">Match the Words</h2>
-          <p className="text-sm text-foreground/70">
-            Drag words to their translations. Score: {score}/{words.length}
+    <div className="w-full mx-auto">
+      <Card className="p-8 lg:p-12">
+        <div className="text-center mb-10">
+          <h2 className="text-4xl lg:text-5xl font-bold mb-4 text-foreground">Match the Words</h2>
+          <p className="text-2xl text-foreground-muted">
+            Drag words to their translations. Score: <span className="font-bold text-foreground">{score}/{words.length}</span>
           </p>
         </div>
 
@@ -146,21 +139,21 @@ export function MatchMode({ words, onComplete }: MatchModeProps) {
           collisionDetection={closestCenter}
           onDragEnd={handleDragEnd}
         >
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
             <div>
-              <h3 className="text-lg font-bold mb-4 text-center">Words</h3>
+              <h3 className="text-3xl font-bold mb-6 text-center text-foreground">Words</h3>
               <SortableContext
                 items={leftItems}
                 strategy={verticalListSortingStrategy}
               >
-                <div className="space-y-3">
+                <div className="space-y-4">
                   <AnimatePresence>
                     {leftItems.map((item) => (
                       <motion.div
                         key={item}
-                        initial={{ opacity: 0, x: -20 }}
+                        initial={{ opacity: 0, x: -30 }}
                         animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: 20 }}
+                        exit={{ opacity: 0, x: 30 }}
                       >
                         <SortableItem id={item} value={item} isLeft={true} />
                       </motion.div>
@@ -171,19 +164,19 @@ export function MatchMode({ words, onComplete }: MatchModeProps) {
             </div>
 
             <div>
-              <h3 className="text-lg font-bold mb-4 text-center">Translations</h3>
+              <h3 className="text-3xl font-bold mb-6 text-center text-foreground">Translations</h3>
               <SortableContext
                 items={rightItems}
                 strategy={verticalListSortingStrategy}
               >
-                <div className="space-y-3">
+                <div className="space-y-4">
                   <AnimatePresence>
                     {rightItems.map((item) => (
                       <motion.div
                         key={item}
-                        initial={{ opacity: 0, x: 20 }}
+                        initial={{ opacity: 0, x: 30 }}
                         animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: -20 }}
+                        exit={{ opacity: 0, x: -30 }}
                       >
                         <SortableItem id={item} value={item} isLeft={false} />
                       </motion.div>
@@ -201,8 +194,8 @@ export function MatchMode({ words, onComplete }: MatchModeProps) {
             animate={{ opacity: 1, scale: 1 }}
             className="text-center"
           >
-            <div className="text-4xl mb-4">🎉</div>
-            <p className="text-xl font-bold mb-4">Perfect Match!</p>
+            <div className="text-8xl mb-6">🎉</div>
+            <p className="text-4xl font-bold text-foreground">Perfect Match!</p>
           </motion.div>
         )}
       </Card>

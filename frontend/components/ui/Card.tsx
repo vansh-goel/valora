@@ -1,25 +1,23 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { ReactNode } from "react";
+import { motion } from "framer-motion";
 
 interface CardProps {
   children: ReactNode;
   className?: string;
   onClick?: () => void;
-  hover?: boolean;
 }
 
-export function Card({ children, className = "", onClick, hover = true }: CardProps) {
+export function Card({ children, className = "", onClick }: CardProps) {
   return (
     <motion.div
-      className={`brutal-card ${className}`}
+      className={`card ${onClick ? "cursor-pointer" : ""} ${className}`}
       onClick={onClick}
-      whileHover={hover && onClick ? { scale: 1.02 } : {}}
-      whileTap={onClick ? { scale: 0.98 } : {}}
+      whileHover={onClick ? { y: -4 } : {}}
+      transition={{ duration: 0.2 }}
     >
       {children}
     </motion.div>
   );
 }
-

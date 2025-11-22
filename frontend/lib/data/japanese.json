@@ -1,0 +1,97 @@
+{
+  "language": "Japanese",
+  "code": "ja",
+  "words": [
+    {
+      "word": "こんにちは",
+      "translation": "hello",
+      "phonetic": "kon-nichi-wa",
+      "examples": ["こんにちは、元気ですか？", "Hello, how are you?"]
+    },
+    {
+      "word": "さようなら",
+      "translation": "goodbye",
+      "phonetic": "sa-yo-u-na-ra",
+      "examples": ["さようなら、また明日", "Goodbye, see you tomorrow"]
+    },
+    {
+      "word": "ありがとう",
+      "translation": "thank you",
+      "phonetic": "a-ri-ga-to-u",
+      "examples": ["ありがとうございます", "Thank you very much"]
+    },
+    {
+      "word": "お願いします",
+      "translation": "please",
+      "phonetic": "o-ne-ga-i-shi-ma-su",
+      "examples": ["お願いします", "Please"]
+    },
+    {
+      "word": "はい",
+      "translation": "yes",
+      "phonetic": "hai",
+      "examples": ["はい、そうです", "Yes, that's right"]
+    },
+    {
+      "word": "いいえ",
+      "translation": "no",
+      "phonetic": "i-i-e",
+      "examples": ["いいえ、違います", "No, that's wrong"]
+    },
+    {
+      "word": "水",
+      "translation": "water",
+      "phonetic": "mi-zu",
+      "examples": ["水をください", "Water, please"]
+    },
+    {
+      "word": "食べ物",
+      "translation": "food",
+      "phonetic": "ta-be-mo-no",
+      "examples": ["食べ物が美味しい", "The food is delicious"]
+    },
+    {
+      "word": "家",
+      "translation": "house",
+      "phonetic": "i-e",
+      "examples": ["私の家は大きい", "My house is big"]
+    },
+    {
+      "word": "友達",
+      "translation": "friend",
+      "phonetic": "to-mo-da-chi",
+      "examples": ["彼は私の友達です", "He is my friend"]
+    },
+    {
+      "word": "家族",
+      "translation": "family",
+      "phonetic": "ka-zo-ku",
+      "examples": ["家族は大切です", "Family is important"]
+    },
+    {
+      "word": "仕事",
+      "translation": "work",
+      "phonetic": "shi-go-to",
+      "examples": ["仕事に行きます", "I go to work"]
+    },
+    {
+      "word": "学校",
+      "translation": "school",
+      "phonetic": "ga-kko-u",
+      "examples": ["学校は8時に始まります", "School starts at 8"]
+    },
+    {
+      "word": "本",
+      "translation": "book",
+      "phonetic": "hon",
+      "examples": ["本を読みます", "I read a book"]
+    },
+    {
+      "word": "時間",
+      "translation": "time",
+      "phonetic": "ji-kan",
+      "examples": ["行く時間です", "It's time to go"]
+    }
+  ]
+}
+

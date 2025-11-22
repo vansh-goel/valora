@@ -24,6 +24,19 @@ export function LearnMode({ words, language, onComplete }: LearnModeProps) {
   const [showTranslation, setShowTranslation] = useState(false);
   const currentWord = words[currentIndex];
 
+  // Guard clause: if no words or currentWord is undefined, show loading/empty state
+  if (!words || words.length === 0 || !currentWord) {
+    return (
+      <div className="w-full max-w-5xl mx-auto">
+        <Card>
+          <div className="text-center py-12">
+            <p className="text-2xl text-foreground-muted">No words available</p>
+          </div>
+        </Card>
+      </div>
+    );
+  }
+
   const handleNext = () => {
     if (currentIndex < words.length - 1) {
       setCurrentIndex(currentIndex + 1);
@@ -41,61 +54,64 @@ export function LearnMode({ words, language, onComplete }: LearnModeProps) {
   };
 
   const handleSpeak = () => {
-    speak(currentWord.word, getLanguageCode(language));
+    if (currentWord?.word) {
+      speak(currentWord.word, getLanguageCode(language));
+    }
   };
 
   return (
-    <div className="w-full max-w-2xl mx-auto px-4">
-      <Card className="p-6 sm:p-8 bg-paper">
-        <div className="text-center mb-6">
-          <div className="text-sm text-foreground/70 mb-2">
+    <div className="w-full mx-auto">
+      <Card className="p-8 lg:p-12">
+        <div className="text-center mb-10">
+          <div className="text-xl text-foreground-muted mb-4">
             Word {currentIndex + 1} of {words.length}
           </div>
-          <div className="w-full bg-foreground/10 h-2 rounded-full mb-6">
+          <div className="w-full max-w-2xl mx-auto bg-[var(--card-border)] h-4 rounded-full overflow-hidden">
             <motion.div
-              className="bg-accent-yellow h-full rounded-full"
+              className="bg-gradient-to-r from-[var(--accent-warning)] to-[var(--accent-pink)] h-full rounded-full"
               initial={{ width: 0 }}
               animate={{ width: `${((currentIndex + 1) / words.length) * 100}%` }}
-              transition={{ duration: 0.3 }}
+              transition={{ duration: 0.4 }}
             />
           </div>
         </div>
 
         <motion.div
           key={currentIndex}
-          initial={{ opacity: 0, x: 20 }}
+          initial={{ opacity: 0, x: 30 }}
           animate={{ opacity: 1, x: 0 }}
-          className="text-center mb-8"
+          className="text-center mb-12"
         >
-          <div className="text-6xl sm:text-7xl font-bold mb-4">
+          <div className="text-8xl lg:text-9xl font-bold mb-6 text-foreground">
             {currentWord.word}
           </div>
           {currentWord.phonetic && (
-            <div className="text-lg text-foreground/60 mb-4">
+            <div className="text-2xl text-foreground-muted mb-8">
               {currentWord.phonetic}
             </div>
           )}
           <Button
             onClick={handleSpeak}
             variant="secondary"
-            size="sm"
-            className="mb-4"
+            size="md"
+            className="mb-8"
           >
             🔊 Pronounce
           </Button>
           
           {showTranslation ? (
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
+              className="space-y-6"
             >
-              <div className="text-3xl sm:text-4xl font-bold text-accent-rose mb-4">
+              <div className="text-5xl lg:text-6xl font-bold text-[var(--accent-primary)] mb-6">
                 {currentWord.translation}
               </div>
               {currentWord.examples && currentWord.examples.length > 0 && (
-                <div className="text-sm text-foreground/70 space-y-2">
+                <div className="text-lg text-foreground-muted space-y-3 max-w-3xl mx-auto">
                   {currentWord.examples.map((example, idx) => (
-                    <div key={idx} className="italic">{example}</div>
+                    <div key={idx} className="italic p-4 bg-[var(--accent-primary)]/5 rounded-xl">{example}</div>
                   ))}
                 </div>
               )}
@@ -103,27 +119,29 @@ export function LearnMode({ words, language, onComplete }: LearnModeProps) {
           ) : (
             <Button
               onClick={() => setShowTranslation(true)}
-              variant="accent"
-              size="md"
+              variant="primary"
+              size="lg"
             >
               Show Translation
             </Button>
           )}
         </motion.div>
 
-        <div className="flex gap-4 justify-center">
+        <div className="flex gap-6 justify-center">
           <Button
             onClick={handlePrevious}
-            variant="secondary"
+            variant="outline"
+            size="lg"
             disabled={currentIndex === 0}
           >
             ← Previous
           </Button>
           <Button
             onClick={handleNext}
-            variant="accent"
+            variant="primary"
+            size="lg"
           >
-            {currentIndex === words.length - 1 ? "Complete" : "Next →"}
+            {currentIndex === words.length - 1 ? "Complete →" : "Next →"}
           </Button>
         </div>
       </Card>

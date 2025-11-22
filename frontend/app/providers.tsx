@@ -4,16 +4,10 @@ import { ThemeProvider } from "next-themes";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { WagmiProvider } from "wagmi";
 import { config } from "@/lib/wagmi/config";
-import { useState, useEffect } from "react";
-import { initializeFarcaster } from "@/lib/utils/farcaster";
+import { useState } from "react";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(() => new QueryClient());
-
-  useEffect(() => {
-    // Initialize Farcaster SDK on mount
-    initializeFarcaster();
-  }, []);
 
   return (
     <WagmiProvider config={config}>

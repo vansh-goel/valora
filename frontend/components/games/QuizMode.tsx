@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
-import { triggerHaptic } from "@/lib/utils/farcaster";
 
 interface Word {
   word: string;
@@ -50,13 +49,6 @@ export function QuizMode({ words, onComplete }: QuizModeProps) {
     
     const isCorrect = answer === currentWord.translation;
     
-    // Trigger haptic feedback based on answer
-    if (isCorrect) {
-      await triggerHaptic('success');
-    } else {
-      await triggerHaptic('error');
-    }
-    
     if (isCorrect) {
       setScore((prev) => prev + 1);
     }
@@ -75,34 +67,34 @@ export function QuizMode({ words, onComplete }: QuizModeProps) {
   };
 
   return (
-    <div className="w-full max-w-2xl mx-auto px-4">
-      <Card className="p-6 sm:p-8 bg-paper">
-        <div className="text-center mb-6">
-          <div className="text-sm text-foreground/70 mb-2">
+    <div className="w-full mx-auto">
+      <Card className="p-8 lg:p-12">
+        <div className="text-center mb-10">
+          <div className="text-xl text-foreground-muted mb-4">
             Question {currentIndex + 1} of {words.length}
           </div>
-          <div className="w-full bg-foreground/10 h-2 rounded-full mb-4">
+          <div className="w-full max-w-2xl mx-auto bg-[var(--card-border)] h-4 rounded-full overflow-hidden mb-4">
             <motion.div
-              className="bg-accent-yellow h-full rounded-full"
+              className="bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-error)] h-full rounded-full"
               initial={{ width: 0 }}
               animate={{ width: `${((currentIndex + 1) / words.length) * 100}%` }}
-              transition={{ duration: 0.3 }}
+              transition={{ duration: 0.4 }}
             />
           </div>
-          <div className="text-sm text-foreground/70">Score: {score}/{words.length}</div>
+          <div className="text-2xl font-bold text-foreground">Score: {score}/{words.length}</div>
         </div>
 
         <motion.div
           key={currentIndex}
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-8"
+          className="text-center mb-12"
         >
-          <h2 className="text-3xl sm:text-4xl font-bold mb-6">
+          <h2 className="text-5xl lg:text-6xl font-bold mb-12 text-foreground">
             What does "{currentWord.word}" mean?
           </h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
             <AnimatePresence mode="wait">
               {options.map((option, idx) => {
                 const isSelected = selectedAnswer === option;
@@ -118,23 +110,15 @@ export function QuizMode({ words, onComplete }: QuizModeProps) {
                   >
                     <Button
                       onClick={() => handleAnswer(option)}
-                      variant={showFeedback && correct ? "accent" : "secondary"}
+                      variant={showFeedback && correct ? "success" : showFeedback && isSelected && !correct ? "error" : "outline"}
                       size="lg"
                       disabled={showResult}
-                      className={`w-full h-20 ${
-                        showFeedback && isSelected && !correct
-                          ? "bg-red-500"
-                          : ""
-                      } ${
-                        showFeedback && correct
-                          ? "bg-accent-green"
-                          : ""
-                      }`}
+                      className="w-full h-24 text-xl"
                     >
-                      <div className="flex items-center justify-center gap-2">
-                        {showFeedback && correct && "✓ "}
-                        {showFeedback && isSelected && !correct && "✗ "}
-                        {option}
+                      <div className="flex items-center justify-center gap-3">
+                        {showFeedback && correct && <span className="text-2xl">✓</span>}
+                        {showFeedback && isSelected && !correct && <span className="text-2xl">✗</span>}
+                        <span>{option}</span>
                       </div>
                     </Button>
                   </motion.div>

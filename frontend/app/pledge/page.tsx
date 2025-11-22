@@ -1,73 +1,93 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useStore } from "@/lib/store/useStore";
 import { Nav } from "@/components/layout/Nav";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import {
-  usePledgeStreak,
-} from "@/lib/hooks/useFarcasterWallet";
-import {
-  useUSDCAllowance,
-  useUSDCBalance,
-} from "@/lib/hooks/useContractRead";
-import { useFarcasterWallet } from "@/lib/hooks/useFarcasterWallet";
-import { triggerHaptic } from "@/lib/utils/farcaster";
+import { useAccount } from "wagmi";
+import { usePledgeStreak } from "@/lib/hooks/useContract";
+import { useHBARBalance, useStreakData } from "@/lib/hooks/useContractRead";
+import { formatUnits } from "viem";
 
 const streakDurations = [7, 14, 30];
 
 export default function PledgePage() {
   const router = useRouter();
   const { currentLanguage, addStreak } = useStore();
-  const { address, isConnected, isLoading: walletLoading } = useFarcasterWallet();
-
+  const { address, isConnected } = useAccount();
   const [selectedDuration, setSelectedDuration] = useState(7);
   const [pledgeAmount, setPledgeAmount] = useState("1");
   const [isProcessing, setIsProcessing] = useState(false);
 
   const { pledgeStreak, isPending: isPledging, error: pledgeError } = usePledgeStreak();
-  const { allowance } = useUSDCAllowance();
-  const { balance } = useUSDCBalance();
+  const { balance } = useHBARBalance();
+  const { streak: onChainStreak, isLoading: isLoadingStreak } = useStreakData();
+
+  // Check for existing active streak
+  const hasActiveStreak = onChainStreak && onChainStreak.pledge > 0n && !onChainStreak.claimed;
+
+  useEffect(() => {
+    if (hasActiveStreak) {
+      alert("You already have an active streak! Please complete it before starting a new one.");
+      router.push("/lesson");
+    }
+  }, [hasActiveStreak, router]);
+
+  useEffect(() => {
+    if (!currentLanguage) {
+      router.push("/");
+    }
+  }, [currentLanguage, router]);
 
   if (!currentLanguage) {
-    router.push("/");
     return null;
+  }
+
+  if (isLoadingStreak) {
+    return (
+      <div className="min-h-screen flex flex-col">
+        <Nav />
+        <main className="container flex-1 w-full py-8 lg:py-12 mx-auto">
+          <div className="text-center py-20">
+            <p className="text-lg text-foreground-muted">Checking for existing streak...</p>
+          </div>
+        </main>
+      </div>
+    );
   }
 
   const handlePledge = async () => {
     if (!isConnected || !address) {
-      alert("Please connect your Farcaster wallet");
+      alert("Please connect your wallet");
+      return;
+    }
+
+    // Check for existing active streak
+    if (hasActiveStreak) {
+      alert("You already have an active streak! Please complete it before starting a new one.");
+      router.push("/lesson");
       return;
     }
 
     if (parseFloat(pledgeAmount) < 1) {
-      alert("Minimum pledge is 1 USDC");
+      alert("Minimum pledge is 1 HBAR");
       return;
     }
 
     if (parseFloat(balance) < parseFloat(pledgeAmount)) {
-      alert("Insufficient USDC balance");
+      alert("Insufficient HBAR balance");
       return;
     }
 
     setIsProcessing(true);
 
     try {
-      // Trigger haptic for starting pledge
-      await triggerHaptic('medium');
-      
-      // Pledge streak (approval is handled inside the hook)
       await pledgeStreak(selectedDuration, pledgeAmount);
-      
-      // Trigger success haptic after successful pledge
-      await triggerHaptic('success');
-
-      // Create local streak record
       const streak = {
-        id: Date.now().toString(),
+        id: address,
         language: currentLanguage,
         totalDays: selectedDuration,
         daysCompleted: 0,
@@ -75,131 +95,159 @@ export default function PledgePage() {
         startDate: Date.now(),
         claimed: false,
       };
-
       addStreak(streak);
-      
-      // Wait a bit then redirect
       setTimeout(() => {
         router.push("/lesson");
       }, 2000);
     } catch (error) {
       console.error("Pledge error:", error);
-      await triggerHaptic('error');
-      alert(`Failed to pledge streak: ${error instanceof Error ? error.message : "Unknown error"}`);
+      const errorMessage = error instanceof Error ? error.message : "Unknown error";
+      if (errorMessage.includes("Streak already active")) {
+        alert("You already have an active streak! Please complete it first.");
+        router.push("/lesson");
+      } else {
+        alert(`Failed to pledge streak: ${errorMessage}`);
+      }
     } finally {
       setIsProcessing(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen flex flex-col">
       <Nav />
-      <main className="max-w-2xl mx-auto px-4 py-8 sm:py-12">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-8"
-        >
-          <h1 className="text-3xl sm:text-4xl font-bold mb-4">
-            Pledge Your Streak
-          </h1>
-          <p className="text-lg text-foreground/70">
-            Commit to learning {currentLanguage} for {selectedDuration} days
-          </p>
-        </motion.div>
-
-        <Card className="p-6 sm:p-8 mb-6">
-          <h2 className="text-xl font-bold mb-4">Streak Duration</h2>
-          <div className="grid grid-cols-3 gap-4 mb-6">
-            {streakDurations.map((duration) => (
-              <button
-                key={duration}
-                onClick={() => setSelectedDuration(duration)}
-                className={`brutal-card p-4 text-center ${
-                  selectedDuration === duration
-                    ? "bg-accent-yellow"
-                    : "bg-paper"
-                }`}
-              >
-                <div className="text-2xl font-bold">{duration}</div>
-                <div className="text-sm text-foreground/70">days</div>
-              </button>
-            ))}
-          </div>
-
-          <h2 className="text-xl font-bold mb-4">Pledge Amount (USDC)</h2>
-          <div className="mb-6">
-            <input
-              type="number"
-              min="1"
-              step="0.1"
-              value={pledgeAmount}
-              onChange={(e) => setPledgeAmount(e.target.value)}
-              className="w-full brutal-border p-4 text-lg font-bold bg-paper"
-              placeholder="1.0"
-            />
-            <p className="text-sm text-foreground/70 mt-2">
-              Minimum: 1 USDC. You'll get it back if you complete your streak!
+      <main className="container flex-1 w-full py-8 lg:py-12 mx-auto">
+        <div className="w-full max-w-6xl mx-auto px-4">
+          {/* Header */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-center mb-10 lg:mb-12"
+          >
+            <h1 className="text-4xl lg:text-5xl font-bold mb-4 text-foreground">
+              Pledge Your Streak
+            </h1>
+            <p className="text-lg lg:text-xl text-foreground-muted">
+              Commit to learning <span className="font-semibold text-foreground">{currentLanguage}</span> for {selectedDuration} days
             </p>
-            {isConnected && (
-              <p className="text-sm text-foreground/60 mt-1">
-                Balance: {parseFloat(balance).toFixed(2)} USDC
-              </p>
-            )}
-          </div>
+          </motion.div>
 
-          {walletLoading ? (
-            <div className="space-y-4">
-              <p className="text-sm text-foreground/70 text-center">
-                Loading Farcaster wallet...
-              </p>
-            </div>
-          ) : !isConnected ? (
-            <div className="space-y-4">
-              <p className="text-sm text-foreground/70 text-center">
-                Farcaster wallet not detected. Please open this app in a Farcaster client.
-              </p>
-            </div>
-          ) : (
-            <div className="space-y-4">
-              <div className="p-4 bg-accent-green/20 rounded border-2 border-foreground">
-                <p className="text-sm font-medium text-center">
-                  Farcaster Wallet: {address?.slice(0, 6)}...{address?.slice(-4)}
-                </p>
-              </div>
-              {pledgeError && (
-                <div className="p-4 bg-accent-rose/20 rounded border-2 border-foreground">
-                  <p className="text-sm text-red-600">
-                    Error: {pledgeError.message}
-                  </p>
+          <div className="grid lg:grid-cols-3 gap-6 lg:gap-8">
+            {/* Main Card */}
+            <div className="lg:col-span-2">
+              <Card className="p-6 lg:p-10">
+                {/* Duration */}
+                <div className="mb-10">
+                  <h2 className="text-2xl lg:text-3xl font-bold mb-6 text-foreground">Streak Duration</h2>
+                  <div className="grid grid-cols-3 gap-4">
+                    {streakDurations.map((duration) => (
+                      <button
+                        key={duration}
+                        onClick={() => setSelectedDuration(duration)}
+                        className={`card p-6 text-center transition-all ${
+                          selectedDuration === duration
+                            ? "bg-gradient-to-br from-[var(--accent-primary)]/20 to-[var(--accent-info)]/20 border-[var(--accent-primary)]/60"
+                            : "hover:bg-[var(--accent-primary)]/5"
+                        }`}
+                      >
+                        <div className="text-4xl font-bold mb-2 text-foreground">{duration}</div>
+                        <div className="text-base text-foreground-muted">days</div>
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              )}
-              <Button
-                onClick={handlePledge}
-                variant="accent"
-                size="lg"
-                className="w-full"
-                disabled={isProcessing || isPledging}
-              >
-                {isProcessing || isPledging
-                  ? "Processing..."
-                  : `Pledge ${pledgeAmount} USDC`}
-              </Button>
-            </div>
-          )}
-        </Card>
 
-        <Card className="p-6 bg-accent-yellow/30">
-          <h3 className="font-bold mb-2">How it works:</h3>
-          <ul className="text-sm space-y-2 text-foreground/80">
-            <li>• Complete daily lessons to maintain your streak</li>
-            <li>• Finish all {selectedDuration} days to reclaim your {pledgeAmount} USDC</li>
-            <li>• Break your streak? Your pledge goes to successful learners</li>
-            <li>• Earn XP and badges as you learn</li>
-          </ul>
-        </Card>
+                {/* Amount */}
+                <div className="mb-10">
+                  <h2 className="text-2xl lg:text-3xl font-bold mb-6 text-foreground">Pledge Amount (HBAR)</h2>
+                  <input
+                    type="number"
+                    min="1"
+                    step="0.1"
+                    value={pledgeAmount}
+                    onChange={(e) => setPledgeAmount(e.target.value)}
+                    className="input text-xl lg:text-2xl font-bold text-center p-6 mb-4"
+                    placeholder="1.0"
+                  />
+                  <div className="space-y-2">
+                    <p className="text-base lg:text-lg text-foreground-muted">
+                      Minimum: 1 HBAR. You'll get it back if you complete your streak!
+                    </p>
+                    {isConnected && (
+                      <p className="text-lg lg:text-xl font-semibold text-foreground">
+                        Balance: {parseFloat(balance).toLocaleString('en-US', { 
+                          minimumFractionDigits: 2, 
+                          maximumFractionDigits: 8 
+                        })} HBAR
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                {/* Wallet */}
+                {!isConnected ? (
+                  <div className="text-center py-10">
+                    <p className="text-lg lg:text-xl text-foreground-muted">
+                      Please connect your wallet to continue.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="space-y-6">
+                    <div className="p-6 bg-[var(--accent-success)]/10 rounded-2xl border-2 border-[var(--accent-success)]/30">
+                      <p className="text-lg font-semibold text-center text-foreground">
+                        Wallet: {address?.slice(0, 8)}...{address?.slice(-6)}
+                      </p>
+                    </div>
+                    {pledgeError && (
+                      <div className="p-6 bg-[var(--accent-error)]/10 rounded-2xl border-2 border-[var(--accent-error)]/30">
+                        <p className="text-lg text-foreground">
+                          Error: {pledgeError.message}
+                        </p>
+                      </div>
+                    )}
+                    <Button
+                      onClick={handlePledge}
+                      variant="primary"
+                      size="lg"
+                      className="w-full"
+                      disabled={isProcessing || isPledging}
+                    >
+                      {isProcessing || isPledging
+                        ? "Processing..."
+                        : `Pledge ${pledgeAmount} HBAR →`}
+                    </Button>
+                  </div>
+                )}
+              </Card>
+            </div>
+
+            {/* Info Card */}
+            <div>
+              <Card className="bg-gradient-to-br from-[var(--accent-warning)]/15 to-[var(--accent-error)]/15 border-[var(--accent-warning)]/30 h-full p-6 lg:p-8">
+                <h3 className="text-2xl font-bold mb-6 text-foreground">How it works</h3>
+                <ul className="space-y-4 text-base lg:text-lg text-foreground-muted">
+                  <li className="flex items-start gap-3">
+                    <span className="text-xl flex-shrink-0">✓</span>
+                    <span>Complete daily lessons to maintain your streak</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-xl flex-shrink-0">✓</span>
+                    <span>Finish all {selectedDuration} days to reclaim your {pledgeAmount} HBAR</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-xl flex-shrink-0">✓</span>
+                    <span>Break your streak? Your pledge goes to successful learners</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-xl flex-shrink-0">✓</span>
+                    <span>Earn XP and badges as you learn</span>
+                  </li>
+                </ul>
+              </Card>
+            </div>
+          </div>
+        </div>
       </main>
     </div>
   );
 }
-

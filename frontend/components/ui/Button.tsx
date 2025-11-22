@@ -2,17 +2,15 @@
 
 import { motion } from "framer-motion";
 import { ReactNode } from "react";
-import { triggerHaptic } from "@/lib/utils/farcaster";
 
 interface ButtonProps {
   children: ReactNode;
   onClick?: () => void;
-  variant?: "primary" | "secondary" | "accent";
+  variant?: "primary" | "secondary" | "accent" | "outline" | "success" | "error";
   size?: "sm" | "md" | "lg";
   disabled?: boolean;
   className?: string;
   type?: "button" | "submit" | "reset";
-  haptic?: boolean | 'light' | 'medium' | 'heavy' | 'success' | 'warning' | 'error';
 }
 
 export function Button({
@@ -23,45 +21,35 @@ export function Button({
   disabled = false,
   className = "",
   type = "button",
-  haptic = true,
 }: ButtonProps) {
-  const baseClasses = "brutal-button no-select";
+  const baseClasses = "btn";
   
   const variantClasses = {
-    primary: "bg-paper text-foreground",
-    secondary: "bg-accent-yellow text-foreground",
-    accent: "bg-accent-rose text-white",
+    primary: "bg-[var(--accent-primary)] text-white hover:opacity-90",
+    secondary: "bg-[var(--accent-secondary)] text-white hover:opacity-90",
+    accent: "bg-[var(--accent-info)] text-white hover:opacity-90",
+    success: "bg-[var(--accent-success)] text-white hover:opacity-90",
+    error: "bg-[var(--accent-error)] text-white hover:opacity-90",
+    outline: "bg-transparent border-2 border-[var(--accent-primary)] text-[var(--accent-primary)] hover:bg-[var(--accent-primary)] hover:text-white",
   };
 
   const sizeClasses = {
-    sm: "px-4 py-2 text-sm",
-    md: "px-6 py-3 text-base",
-    lg: "px-8 py-4 text-lg",
-  };
-
-  const handleClick = async () => {
-    if (disabled) return;
-    
-    // Trigger haptic feedback
-    if (haptic) {
-      const hapticType = typeof haptic === 'string' ? haptic : 'light';
-      await triggerHaptic(hapticType);
-    }
-    
-    onClick?.();
+    sm: "px-8 py-3 text-sm",
+    md: "px-10 py-4 text-base",
+    lg: "px-12 py-6 text-lg",
   };
 
   return (
     <motion.button
       type={type}
-      onClick={handleClick}
+      onClick={onClick}
       disabled={disabled}
       className={`${baseClasses} ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
-      whileTap={!disabled ? { scale: 0.98 } : {}}
-      whileHover={!disabled ? { scale: 1.02 } : {}}
+      whileTap={!disabled ? { scale: 0.96 } : {}}
+      whileHover={!disabled ? { y: -2 } : {}}
+      transition={{ type: "spring", stiffness: 400, damping: 17 }}
     >
       {children}
     </motion.button>
   );
 }
-

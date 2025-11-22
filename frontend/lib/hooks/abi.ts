@@ -171,15 +171,10 @@ export const ValoraStreakABI = [
         name: "_days",
         type: "uint256",
       },
-      {
-        internalType: "uint256",
-        name: "_amount",
-        type: "uint256",
-      },
     ],
     name: "pledgeStreak",
     outputs: [],
-    stateMutability: "nonpayable",
+    stateMutability: "payable",
     type: "function",
   },
   {
@@ -196,13 +191,7 @@ export const ValoraStreakABI = [
     type: "function",
   },
   {
-    inputs: [
-      {
-        internalType: "address",
-        name: "_usdc",
-        type: "address",
-      },
-    ],
+    inputs: [],
     stateMutability: "nonpayable",
     type: "constructor",
   },
@@ -214,19 +203,6 @@ export const ValoraStreakABI = [
         internalType: "uint256",
         name: "",
         type: "uint256",
-      },
-    ],
-    stateMutability: "view",
-    type: "function",
-  },
-  {
-    inputs: [],
-    name: "DEFAULT_USDC_BASE_SEPOLIA",
-    outputs: [
-      {
-        internalType: "address",
-        name: "",
-        type: "address",
       },
     ],
     stateMutability: "view",
@@ -514,19 +490,6 @@ export const ValoraStreakABI = [
         internalType: "bool",
         name: "claimed",
         type: "bool",
-      },
-    ],
-    stateMutability: "view",
-    type: "function",
-  },
-  {
-    inputs: [],
-    name: "usdc",
-    outputs: [
-      {
-        internalType: "contract IERC20",
-        name: "",
-        type: "address",
       },
     ],
     stateMutability: "view",

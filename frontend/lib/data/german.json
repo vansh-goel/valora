@@ -1,0 +1,97 @@
+{
+  "language": "German",
+  "code": "de",
+  "words": [
+    {
+      "word": "hallo",
+      "translation": "hello",
+      "phonetic": "HAH-loh",
+      "examples": ["Hallo, wie geht es dir?", "Hello, how are you?"]
+    },
+    {
+      "word": "auf wiedersehen",
+      "translation": "goodbye",
+      "phonetic": "owf VEE-der-zay-en",
+      "examples": ["Auf Wiedersehen!", "Goodbye!"]
+    },
+    {
+      "word": "danke",
+      "translation": "thank you",
+      "phonetic": "DAHN-keh",
+      "examples": ["Danke schön!", "Thank you very much!"]
+    },
+    {
+      "word": "bitte",
+      "translation": "please",
+      "phonetic": "BIT-teh",
+      "examples": ["Bitte schön", "You're welcome"]
+    },
+    {
+      "word": "ja",
+      "translation": "yes",
+      "phonetic": "yah",
+      "examples": ["Ja, das ist richtig", "Yes, that's correct"]
+    },
+    {
+      "word": "nein",
+      "translation": "no",
+      "phonetic": "nine",
+      "examples": ["Nein, das ist falsch", "No, that's wrong"]
+    },
+    {
+      "word": "wasser",
+      "translation": "water",
+      "phonetic": "VAH-ser",
+      "examples": ["Ein Glas Wasser, bitte", "A glass of water, please"]
+    },
+    {
+      "word": "essen",
+      "translation": "food",
+      "phonetic": "ESS-en",
+      "examples": ["Das Essen ist lecker", "The food is delicious"]
+    },
+    {
+      "word": "haus",
+      "translation": "house",
+      "phonetic": "hows",
+      "examples": ["Mein Haus ist groß", "My house is big"]
+    },
+    {
+      "word": "freund",
+      "translation": "friend",
+      "phonetic": "froynt",
+      "examples": ["Er ist mein Freund", "He is my friend"]
+    },
+    {
+      "word": "familie",
+      "translation": "family",
+      "phonetic": "fah-MEE-lee-eh",
+      "examples": ["Meine Familie ist wichtig", "My family is important"]
+    },
+    {
+      "word": "arbeit",
+      "translation": "work",
+      "phonetic": "AHR-bite",
+      "examples": ["Ich gehe zur Arbeit", "I go to work"]
+    },
+    {
+      "word": "schule",
+      "translation": "school",
+      "phonetic": "SHOO-leh",
+      "examples": ["Die Schule beginnt um acht", "School starts at eight"]
+    },
+    {
+      "word": "buch",
+      "translation": "book",
+      "phonetic": "bookh",
+      "examples": ["Ich lese ein Buch", "I read a book"]
+    },
+    {
+      "word": "zeit",
+      "translation": "time",
+      "phonetic": "tsite",
+      "examples": ["Es ist Zeit zu gehen", "It's time to go"]
+    }
+  ]
+}
+

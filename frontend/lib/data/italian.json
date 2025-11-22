@@ -1,0 +1,97 @@
+{
+  "language": "Italian",
+  "code": "it",
+  "words": [
+    {
+      "word": "ciao",
+      "translation": "hello",
+      "phonetic": "chow",
+      "examples": ["Ciao, come stai?", "Hello, how are you?"]
+    },
+    {
+      "word": "arrivederci",
+      "translation": "goodbye",
+      "phonetic": "ah-ree-veh-DEHR-chee",
+      "examples": ["Arrivederci!", "Goodbye!"]
+    },
+    {
+      "word": "grazie",
+      "translation": "thank you",
+      "phonetic": "GRAH-tsyeh",
+      "examples": ["Grazie mille!", "Thank you very much!"]
+    },
+    {
+      "word": "prego",
+      "translation": "please",
+      "phonetic": "PREH-goh",
+      "examples": ["Prego, si accomodi", "Please, have a seat"]
+    },
+    {
+      "word": "sì",
+      "translation": "yes",
+      "phonetic": "see",
+      "examples": ["Sì, è vero", "Yes, it's true"]
+    },
+    {
+      "word": "no",
+      "translation": "no",
+      "phonetic": "noh",
+      "examples": ["No, non è così", "No, it's not like that"]
+    },
+    {
+      "word": "acqua",
+      "translation": "water",
+      "phonetic": "AH-kwah",
+      "examples": ["Un bicchiere d'acqua", "A glass of water"]
+    },
+    {
+      "word": "cibo",
+      "translation": "food",
+      "phonetic": "CHEE-boh",
+      "examples": ["Il cibo è delizioso", "The food is delicious"]
+    },
+    {
+      "word": "casa",
+      "translation": "house",
+      "phonetic": "KAH-sah",
+      "examples": ["La mia casa è bella", "My house is beautiful"]
+    },
+    {
+      "word": "amico",
+      "translation": "friend",
+      "phonetic": "ah-MEE-koh",
+      "examples": ["Lui è il mio amico", "He is my friend"]
+    },
+    {
+      "word": "famiglia",
+      "translation": "family",
+      "phonetic": "fah-MEE-lyah",
+      "examples": ["La famiglia è importante", "Family is important"]
+    },
+    {
+      "word": "lavoro",
+      "translation": "work",
+      "phonetic": "lah-VOH-roh",
+      "examples": ["Vado al lavoro", "I go to work"]
+    },
+    {
+      "word": "scuola",
+      "translation": "school",
+      "phonetic": "SKWOH-lah",
+      "examples": ["La scuola inizia alle otto", "School starts at eight"]
+    },
+    {
+      "word": "libro",
+      "translation": "book",
+      "phonetic": "LEE-broh",
+      "examples": ["Leggo un libro", "I read a book"]
+    },
+    {
+      "word": "tempo",
+      "translation": "time",
+      "phonetic": "TEHM-poh",
+      "examples": ["È tempo di andare", "It's time to go"]
+    }
+  ]
+}
+

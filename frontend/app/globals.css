@@ -1,53 +1,35 @@
 @import "tailwindcss";
 
-/* Neo-Brutalism Theme - Paper-like Design */
+/* Clean Modern Pastel Theme */
 :root {
-  /* Light Mode - Paper-like colors */
-  --background: #f5f5f0;
-  --foreground: #1a1a1a;
-  --paper: #ffffff;
-  --paper-shadow: #000000;
+  --background: #faf8f3;
+  --foreground: #2c2c2c;
+  --foreground-muted: #6b6b6b;
   
-  /* Neo-brutalism accent colors */
-  --accent-yellow: #fef08a;
-  --accent-rose: #fda4af;
-  --accent-pink: #f9a8d4;
-  --accent-blue: #93c5fd;
-  --accent-green: #86efac;
+  --card-bg: #ffffff;
+  --card-border: #e8e5df;
+  --card-shadow: rgba(0, 0, 0, 0.06);
   
-  /* Borders and shadows */
-  --border-width: 3px;
-  --shadow-offset: 4px;
-  
-  /* Typography */
-  --font-sans: system-ui, -apple-system, sans-serif;
-}
-
-[data-theme="dark"] {
-  /* Dark Mode - Inverted paper-like */
-  --background: #1a1a1a;
-  --foreground: #f5f5f0;
-  --paper: #2a2a2a;
-  --paper-shadow: #ffffff;
-  
-  /* Adjusted accents for dark mode */
-  --accent-yellow: #ca8a04;
-  --accent-rose: #e11d48;
-  --accent-pink: #db2777;
-  --accent-blue: #2563eb;
-  --accent-green: #16a34a;
+  --accent-primary: #d4a5e8;
+  --accent-secondary: #a8d5ba;
+  --accent-success: #9fd3c7;
+  --accent-warning: #f7d794;
+  --accent-error: #f5a097;
+  --accent-info: #a8c8ec;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-paper: var(--paper);
-  --color-accent-yellow: var(--accent-yellow);
-  --color-accent-rose: var(--accent-rose);
-  --color-accent-pink: var(--accent-pink);
-  --color-accent-blue: var(--accent-blue);
-  --color-accent-green: var(--accent-green);
-  --font-sans: var(--font-sans);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-card-bg: var(--card-bg);
+  --color-card-border: var(--card-border);
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-accent-success: var(--accent-success);
+  --color-accent-warning: var(--accent-warning);
+  --color-accent-error: var(--accent-error);
+  --color-accent-info: var(--accent-info);
 }
 
 * {
@@ -59,103 +41,132 @@
 html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  /* Prevent horizontal scroll on mobile */
-  overflow-x: hidden;
-  width: 100%;
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
   min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* Container */
+.container {
   width: 100%;
-  overflow-x: hidden;
-  /* Mobile-first: prevent text size adjustment */
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
 }
 
-/* Neo-brutalism utility classes */
-.brutal-border {
-  border: var(--border-width) solid var(--foreground);
-  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 0 var(--paper-shadow);
+@media (min-width: 768px) {
+  .container {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
 }
 
-.brutal-card {
-  background: var(--paper);
-  border: var(--border-width) solid var(--foreground);
-  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 0 var(--paper-shadow);
-  transition: all 0.2s ease;
+@media (min-width: 1536px) {
+  .container {
+    padding-left: 6rem;
+    padding-right: 6rem;
+  }
 }
 
-.brutal-card:hover {
-  transform: translate(2px, 2px);
-  box-shadow: calc(var(--shadow-offset) - 2px) calc(var(--shadow-offset) - 2px) 0 0 var(--paper-shadow);
+/* Card */
+.card {
+  background: var(--card-bg);
+  border: 1.5px solid var(--card-border);
+  border-radius: 16px;
+  box-shadow: 0 2px 12px var(--card-shadow);
+  transition: all 0.3s ease;
+  padding: 2rem;
 }
 
-.brutal-button {
-  background: var(--paper);
-  border: var(--border-width) solid var(--foreground);
-  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 0 var(--paper-shadow);
-  transition: all 0.15s ease;
-  cursor: pointer;
+@media (min-width: 1024px) {
+  .card {
+    padding: 2.5rem;
+  }
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px var(--card-shadow);
+}
+
+/* Button */
+.btn {
+  border-radius: 12px;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  white-space: nowrap;
+  min-height: 44px;
+  padding: 0.75rem 1.5rem;
 }
 
-.brutal-button:active {
-  transform: translate(var(--shadow-offset), var(--shadow-offset));
-  box-shadow: 0 0 0 0 var(--paper-shadow);
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-.brutal-button:disabled {
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
   transform: none;
-  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 0 var(--paper-shadow);
 }
 
-/* Mobile-first responsive utilities */
-@media (max-width: 640px) {
-  :root {
-    --shadow-offset: 3px;
-    --border-width: 2px;
-  }
+/* Input */
+.input {
+  background: var(--card-bg);
+  border: 1.5px solid var(--card-border);
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  color: var(--foreground);
+  font-size: 16px;
+  transition: all 0.2s ease;
+  width: 100%;
 }
 
-/* Prevent text selection on interactive elements */
-.no-select {
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
+.input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(212, 165, 232, 0.2);
 }
 
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
+.input::placeholder {
+  color: var(--foreground-muted);
+  opacity: 0.6;
 }
 
-/* Focus styles for accessibility */
+/* Navigation */
+.nav {
+  background: var(--card-bg);
+  border-bottom: 1.5px solid var(--card-border);
+  box-shadow: 0 2px 10px var(--card-shadow);
+}
+
+/* Focus styles */
 *:focus-visible {
-  outline: 2px solid var(--accent-blue);
+  outline: 2px solid var(--accent-primary);
   outline-offset: 2px;
+  border-radius: 4px;
 }
 
-/* Mobile optimizations */
-@media (max-width: 640px) {
-  body {
-    font-size: 16px; /* Prevent zoom on iOS */
-  }
-  
-  input, textarea, select {
-    font-size: 16px; /* Prevent zoom on iOS */
-  }
-}
-
-/* Smooth animations */
+/* Animations */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

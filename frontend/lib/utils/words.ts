@@ -72,12 +72,19 @@ export const fetchTodaysWords = async (
  */
 const getBaseWords = async (language: string): Promise<Word[]> => {
   try {
-    if (language === "Spanish") {
-      const data = await import("@/lib/data/spanish.json");
-      return data.default.words;
-    } else if (language === "French") {
-      const data = await import("@/lib/data/french.json");
-      return data.default.words;
+    const languageMap: Record<string, () => Promise<any>> = {
+      Spanish: () => import("@/lib/data/spanish.json"),
+      French: () => import("@/lib/data/french.json"),
+      German: () => import("@/lib/data/german.json"),
+      Italian: () => import("@/lib/data/italian.json"),
+      Portuguese: () => import("@/lib/data/portuguese.json"),
+      Japanese: () => import("@/lib/data/japanese.json"),
+    };
+
+    const importFn = languageMap[language];
+    if (importFn) {
+      const data = await importFn();
+      return data.default.words || data.words || [];
     }
     return [];
   } catch (error) {

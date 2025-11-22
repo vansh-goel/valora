@@ -4,9 +4,9 @@ out = "out"
 libs = ["lib"]
 
 [rpc_endpoints]
-base_sepolia = "https://sepolia.base.org"
+hedera_testnet = "https://testnet.hashio.io/api"
 
 [etherscan]
-base_sepolia = { key = "${BASESCAN_API_KEY}" }
+hedera_testnet = { key = "${HEDERA_API_KEY}", url = "https://hashscan.io/testnet/api" }
 
 # See more config options https://github.com/foundry-rs/foundry/blob/master/crates/config/README.md#all-options

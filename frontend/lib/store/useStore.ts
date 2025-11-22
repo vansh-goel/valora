@@ -3,7 +3,6 @@ import { persist } from "zustand/middleware";
 
 export interface User {
   address?: string;
-  farcasterId?: string;
   username?: string;
   avatar?: string;
 }

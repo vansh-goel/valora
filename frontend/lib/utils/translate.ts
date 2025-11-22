@@ -39,6 +39,10 @@ export const getLanguageCode = (language: string): string => {
   const langMap: Record<string, string> = {
     Spanish: "es",
     French: "fr",
+    German: "de",
+    Italian: "it",
+    Portuguese: "pt",
+    Japanese: "ja",
     English: "en",
   };
   return langMap[language] || "en";
